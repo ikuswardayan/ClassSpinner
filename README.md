@@ -1,140 +1,136 @@
-# ClassSpinner 🎰
+# ClassSpinner
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![PWA Ready](https://img.shields.io/badge/PWA-Ready-blue.svg)](manifest.json)
-[![Live Demo](https://img.shields.io/badge/Live-Demo-brightgreen.svg)](https://ikuswardayan.github.io/ClassSpinner/)
+**ClassSpinner** is an open-source, zero-dependency, client-side Progressive Web Application (PWA) designed to support equitable, gamified random student selection during face-to-face classroom instruction.
 
-**ClassSpinner** is a modern, responsive, and offline-first Progressive Web Application (PWA) designed for gamified, equitable random participant selection and classroom participation management. It combines a slot-machine-style animated draw wheel with automated participation tracking and session-based temporal exclusion to eliminate selection bias and boost student engagement.
-
-🌐 **Live Web Application**: [https://ikuswardayan.github.io/ClassSpinner/](https://ikuswardayan.github.io/ClassSpinner/)  
-📦 **Source Code Repository**: [https://github.com/ikuswardayan/ClassSpinner](https://github.com/ikuswardayan/ClassSpinner)
+- **Live Web Application:** https://ikuswardayan.github.io/ClassSpinner/
+- **Release Corresponding to Manuscript:** `v1.0.1` (SoftwareX Manuscript `SOFTX-D-26-01024`)
+- **License:** MIT License
 
 ---
 
-## 🚀 Key Features
+## 1. Overview & Software Scope (v1.0.1)
 
-* **🎰 Slot-Machine Draw Engine**: Features an animated 3-reel rolling wheel (with a ~2-second suspense cycle) that creates excitement and focus before revealing the selected participant. Supports OS-level `prefers-reduced-motion` for instant, non-flicker selection.
-* **🎯 Temporal Exclusion Mechanism**: Automatically unchecks selection eligibility (`isIncluded = false`) for drawn participants so everyone receives an equal opportunity within each cycle. Easily reset via the **Reset Inclusion** action.
-* **📊 Aggregate Cumulative Participation Tracking**: Manages attendee details inline and logs aggregate cumulative counters:
-  * `timesSelected`: Automatically incremented when picked by the draw engine.
-  * `timesAnswered`: Formatively logged count of verbal response attempts on the podium console.
-  * `timesCorrect`: Formatively logged count of accurate answers.
-  *(Note: ClassSpinner maintains aggregate cumulative counters in roster state; timestamped multi-session relational event logging is planned for future work).*
-* **💾 Local-First & Offline-Ready (PWA)**: Powered by Service Workers (`sw.js`) and Web Manifest (`manifest.json`). Stores all rosters and interaction records locally in the browser via `LocalStorage` with an in-memory cache fallback. The client-side architecture avoids server-side transmission and storage of student data, thereby reducing external data exposure while operating without institutional IT overhead.
-* **📂 Data Portability (CSV Import & Export)**:
-  * **Export**: Save roster data and full tracking statistics as a standard RFC 4180 `.csv` file using the modern **File System Access API** (`showSaveFilePicker`) with anchor-download fallbacks.
-  * **Import**: Load external student or participant lists via standard CSV parsing with safety confirmation dialogs.
-* **🔊 Procedural Web Audio Feedback**: Integrates the standard Web Audio API to procedurally generate mechanical reel clicking and celebratory fanfare chords directly via browser oscillators—eliminating external audio downloads. Includes a one-click audio mute/unmute control.
-* **♿ Accessibility & Reduced Motion**: Keyboard-navigable (`Space` to spin, `Esc` to close modal), semantic ARIA live regions and labels, high-contrast UI (contrast >= 4.5:1), and native `@media (prefers-reduced-motion: reduce)` support.
+ClassSpinner operates entirely in a modern web browser without requiring a backend server, cloud database, user authentication, or student mobile devices. Its core features implemented in `v1.0.1` include:
+
+- **Randomized Selection with Temporal Exclusion:** Uses pseudo-random selection without replacement within each cycle (`isPresent = true` and `isIncluded = true`) so every present student is called once before eligibility is reset.
+- **Gamified Projected Interface:** Decelerating three-reel slot-machine animation with procedural ticking and fanfare audio cues generated via the Web Audio API, plus `prefers-reduced-motion` support and keyboard shortcuts (`Spacebar` to spin, `Esc` to close modals).
+- **Cumulative Participation Counters:** Automatically increments `timesSelected` upon draw completion, while allowing instructors to manually record `timesAnswered` and `timesCorrect` as formative cues.
+- **RFC 4180 CSV Import/Export:** Enables roster import, local persistence via browser `localStorage`, and CSV export for instructor backups.
+
+> **Scope Clarification (Implemented vs. Planned):** Release `v1.0.1` maintains **aggregate cumulative counters** (`timesSelected`, `timesAnswered`, `timesCorrect`) within the active roster state. It does **not** record timestamped, multi-session longitudinal event logs. Multi-class profiles, weighted selection modes, configurable audio/theme presets, and timestamped longitudinal event logging are planned for future releases.
 
 ---
 
-## 🛠️ Technology Stack
+## 2. Roles & Complete Instructor Workflow
 
-* **Core & Styling**: HTML5, Vanilla CSS3 (Custom Glassmorphism design system, high-contrast tables & micro-animations)
-* **UI Components & Icons**: Bootstrap 5.3, Bootstrap Icons
-* **Logic & Animation**: JavaScript (ES6+), jQuery 3.x
-* **Audio Engine**: W3C Web Audio API (procedural synthesis using `AudioContext`, oscillators, and gain envelopes)
-* **PWA & Storage**: Service Worker API, Web App Manifest, HTML5 Web Storage API (`LocalStorage` with in-memory fallback)
-* **File Operations**: W3C File System Access API (`showSaveFilePicker`) with Blob download fallbacks
+ClassSpinner uses a **single-operator, indirect-projected interaction model**:
 
----
+- **Instructor Role:** Operates ClassSpinner on the podium computer (importing/managing the roster, triggering spins, moderating verbal discussion, logging formative `timesAnswered`/`timesCorrect` counters, and exporting CSV backups).
+- **Student Role:** Views the projected slot-machine selection on the shared classroom screen and responds verbally when selected. Students do not install software, create accounts, or connect personal devices.
 
-## 📦 Getting Started
-
-### Quick Start (Live Web App)
-Open the live application directly in any modern browser:  
-👉 **[https://ikuswardayan.github.io/ClassSpinner/](https://ikuswardayan.github.io/ClassSpinner/)**  
-Official Release: **[v1.0.0](https://github.com/ikuswardayan/ClassSpinner/releases/tag/v1.0.0)** (commit `0a7bfc3`)
-
-### Running Locally (100% Offline, Zero Server Required)
-1. **Clone or Download** the repository:
-   ```bash
-   git clone https://github.com/ikuswardayan/ClassSpinner.git
-   cd ClassSpinner
-   git checkout v1.0.0
-   ```
-2. **Direct Execution (Zero Setup)**:
-   Simply **open `index.html`** directly in any modern web browser (Google Chrome 90+, Microsoft Edge 90+, Mozilla Firefox 88+, Apple Safari 14+) by double-clicking the file or via `file:///...`.
-   * **Fully Self-Contained**: All third-party libraries (Bootstrap 5, jQuery, Bootstrap Icons), custom styles, and fonts are bundled locally in the `assets/` directory.
-   * **Zero Server Dependency**: All core features—including slot-machine animation, procedural Web Audio synthesis, `localStorage` persistence, and CSV import/export—operate **100% offline without requiring Node.js, Python, or any HTTP web server**.
-3. **Local HTTP Server (Optional — for PWA Installation Testing Only)**:
-   A web server context is *only* necessary if you wish to test the browser's PWA "Install App" prompt or Service Worker caching lifecycle locally:
-   ```bash
-   npx serve .
-   # or
-   python -m http.server 8000
-   ```
+### Step-by-Step Classroom Workflow
+1. **Launch:** Open https://ikuswardayan.github.io/ClassSpinner/ (or open `index.html` locally).
+2. **Load Roster:** Click **Import CSV** to load a class roster, or click **Load Sample Data** to test the interface. Mark absent students by unchecking `isPresent`.
+3. **Pose Prompt & Spin:** Present a discussion question to the class, then click **Spin The Wheel** (or press `Spacebar`).
+4. **Selection & Verbal Response:** The reels decelerate onto a randomly selected eligible student. The student responds verbally while peers listen.
+5. **Automatic & Formative Updates:** ClassSpinner automatically increments `timesSelected`, sets `isIncluded` to `false` (temporary exclusion for the current cycle), highlights the winner's row, and saves state to `localStorage`. Optionally increment `timesAnswered` and `timesCorrect`.
+6. **Cycle Reset:** When all present students have been selected (`eligiblePool = 0`), click **Reset Inclusion** to begin a new selection cycle.
+7. **Backup & Export:** At the end of class, click **Export CSV** to save the updated roster and cumulative counters locally.
 
 ---
 
-## 🛡️ Boundary Conditions & Error Handling Behavior
+## 3. Running Locally & Project Structure
 
-To ensure resilient operation in dynamic classroom environments, ClassSpinner implements systematic client-side defensive handling across key boundary conditions:
+No build step, compiler, or package manager is required.
 
-1. **Malformed CSV Input**: The parser splits records adhering to RFC 4180 rules (handling nested commas, line breaks, and quotes). If a CSV lacks required headers (`name` or `idNumber`) or contains unparseable syntax, a warning toast alerts the instructor, and the invalid dataset is safely rejected without corrupting existing records.
-2. **Dataset Replacement Safeguard**: When importing a new CSV file while a class roster is already active in memory, the system interrupts the action with a modal confirmation dialog (`#modalConfirm`), explicitly prompting the instructor before overwriting active data.
-3. **Empty Eligible Selection Pool**: If all attendees have already been chosen within the current cycle (`isIncluded == false`), or if no students are marked as present (`isPresent == false`), initiating a draw triggers an immediate error notification toast instructing the user to reset the inclusion pool rather than freezing the animation.
-4. **Local Storage Failures & Quota Limits**: In environments where browser storage is restricted (e.g., Strict Private/Incognito browsing modes or storage quota exhaustion), all read/write operations execute within `try...catch` blocks that fall back transparently to an in-memory session cache (`inMemoryData`), ensuring the classroom session continues uninterrupted.
-5. **Duplicate Participant Identifiers**: During manual participant addition, duplicate ID numbers or blank names trigger validation alerts, preserving entity integrity across the active roster table.
+```bash
+git clone https://github.com/ikuswardayan/ClassSpinner.git
+cd ClassSpinner
+# Open index.html directly in any modern browser, or serve statically:
+python -m http.server 8000
+```
+
+### Project & File Structure
+```text
+ClassSpinner/
+├── index.html          # Main application entry point and UI layout
+├── manifest.json       # Progressive Web Application (PWA) manifest
+├── sw.js               # Service Worker for offline shell caching
+├── sample.json         # Built-in sample roster dataset for quick demonstration
+├── assets/
+│   ├── css/style.css   # Custom styles (responsive layout, high-contrast table, animations)
+│   ├── js/app.js       # Client-side selection logic, CSV parser/exporter, Web Audio synthesis
+│   ├── img/            # PWA application icons (icon-192.png, icon-512.png)
+│   └── vendor/         # Bundled local Bootstrap & jQuery assets (offline-ready)
+├── sample_csv/         # Ready-to-test sample CSV rosters (30data.csv to 100data.csv)
+├── LICENSE             # MIT License
+└── README.md           # Documentation, workflow, error handling, and versioning
+```
 
 ---
 
-## 📂 CSV Data Format
+## 4. Tested Operating Systems & Browsers
 
-When importing or exporting participant lists via CSV, the file uses standard comma separation with the following header layout:
+| Platform / OS | Google Chrome | Mozilla Firefox | Microsoft Edge | Apple Safari | Mobile / PWA |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| Windows 10 / 11 | Chrome 80+ (Pass) | Firefox 75+ (Pass) | Edge 80+ (Pass) | N/A | N/A |
+| macOS (Intel / M-Series) | Chrome 80+ (Pass) | Firefox 75+ (Pass) | Edge 80+ (Pass) | Safari 13.1+ (Pass) | N/A |
+| Linux (Ubuntu / Fedora) | Chromium 80+ (Pass) | Firefox 75+ (Pass) | Edge 80+ (Pass) | N/A | N/A |
+| Android (v9.0+) | Chrome Mobile (Pass) | Firefox Mobile (Pass) | Edge Mobile (Pass) | N/A | Chrome / PWA (Pass) |
+| iOS / iPadOS (v14.0+) | WebKit (Pass) | WebKit (Pass) | WebKit (Pass) | Safari (Pass) | Safari / PWA (Pass) |
+
+---
+
+## 5. CSV Schema, Backup, and Recovery Procedures
+
+ClassSpinner uses an 8-column RFC 4180 CSV schema:
 
 ```csv
 id,idNumber,name,isPresent,isIncluded,timesSelected,timesAnswered,timesCorrect
-1,"7025241001","Achmad Bisri",1,1,0,0,0
-2,"7025241002","Windi Eka Yulia Retnani",1,1,0,0,0
+1,"5025211001","Student Alpha",1,1,3,3,2
+2,"5025211002","Student Beta",1,0,4,4,3
+3,"5025211003","Student Gamma",0,0,0,0,0
 ```
 
-### Data Fields Specification
-| Field | Type | Description |
+### Practical Backup & Recovery
+- **Routine Backup:** Click **Export CSV** after each lecture and store the `.csv` file in an instructor-controlled local or institutional folder.
+- **Device Migration / Browser Reset:** Because `localStorage` is tied to a specific browser profile and origin, clearing browser data or switching podium computers removes local state. Restore your session at any time by clicking **Import CSV** and selecting the latest exported `.csv` file.
+
+---
+
+## 6. Privacy & Security Limitations
+
+- **Reduced External Data Exposure:** All roster processing and state updates occur locally in the instructor's browser. ClassSpinner does not transmit student rosters or participation counters to external servers or cloud databases.
+- **Important Limitations:** Client-side execution does **not** guarantee complete confidentiality or protection against unauthorized physical/local access. Data saved in `localStorage` is stored unencrypted within the browser profile. On shared podium computers, instructors should export their CSV backup and clear the roster (or use a dedicated browser profile/private window) after class.
+
+---
+
+## 7. Error Handling, Boundary Cases, & Troubleshooting
+
+| Condition / Error Case | Expected Application Behavior | Recommended Recovery Action |
 | :--- | :--- | :--- |
-| `id` | Integer | Unique identifier for each participant record. |
-| `idNumber` | String | Registration, Student, or Employee ID number. |
-| `name` | String | Full name of the participant. |
-| `isPresent` | Boolean (`1`/`0` or `true`/`false`) | Attendance flag (whether participant is present in class). |
-| `isIncluded` | Boolean (`1`/`0` or `true`/`false`) | Eligibility flag for the next random draw cycle. |
-| `timesSelected` | Integer | Total cumulative times selected by the draw engine. |
-| `timesAnswered` | Integer | Formative tally of verbal response attempts logged by the instructor. |
-| `timesCorrect` | Integer | Formative tally of accurate responses logged by the instructor. |
+| **Empty Eligible Pool** | Spin action halts and displays a non-blocking alert (`"Eligible pool exhausted. Please reset inclusion."`). | Click **Reset Inclusion** to re-enable all present students, or verify at least one student has `isPresent` checked. |
+| **Malformed CSV Input** | RFC 4180 parser validates column headers and quoting; non-compliant files trigger an explicit warning and leave existing roster state intact. | Verify the file uses UTF-8 encoding and the exact 8-column header (`id,idNumber,name,...`) before re-importing. |
+| **Dataset Replacement** | Importing a new CSV over an active roster prompts an explicit confirmation modal to prevent accidental overwrite. | Export the current session via **Export CSV** first if you wish to preserve existing counters. |
+| **Duplicate Identifiers / Blank Names** | Real-time validation flags duplicated `idNumber` values or empty `name` entries during editing or import. | Correct the duplicate ID or blank name before saving/re-importing. |
+| **Storage Quota / Private Browsing Failures** | `localStorage` calls are wrapped in `try...catch`; if storage is unavailable or full, the app falls back to an in-memory runtime cache. | Export the session via **Export CSV** before closing the browser tab so runtime state is not lost. |
+| **Audio Not Audible** | Browser autoplay policies or muted podium audio may suppress Web Audio synthesis. | Interact with the page once (e.g., click Spin), check system/projector audio output, and verify browser tab is not muted. |
 
 ---
 
-## 🎓 Research & Citation
+## 8. Empirical Evaluation Summary (Manuscript Reference)
 
-ClassSpinner is developed as an open-source software artifact to promote equitable classroom participation and support active learning research.
+In an exploratory single-group observational field deployment in an undergraduate Computer Science course (*Game Development*, $N = 53$, 180 questioning events across 18 prompts):
+- **Observed Participation:** All 53 enrolled students were selected within cycles (100% participation reach; 180/180 observed verbal response compliance; within-cycle selection variance $\sigma^2 = 0.24$).
+- **TAM-Informed Student Perceptions (5-point Likert scale, $N = 53$):** Selection Fairness ($M = 4.21, SD = 0.71$), Student Engagement ($M = 4.38, SD = 0.71$), Anxiety Reduction ($M = 4.19, SD = 0.78$), Educational Value ($M = 4.40, SD = 0.88$), and Technical Performance ($M = 3.74, SD = 1.11$).
 
-### Empirical Evaluation Highlights
-In a single-group observational field deployment with 53 undergraduate Computer Science students comprising 180 selection events, ClassSpinner demonstrated high perceived usability and technology acceptance (1 to 5 Likert scale):
-* **User-Friendly Interface**: `4.42` (SD = 0.66, Median = 5.0)
-* **Fairness & Unbiased Selection**: `4.21` (SD = 0.69)
-* **Student Engagement**: `4.38` (SD = 0.71)
-* **Educational Value**: `4.40` (SD = 0.88, Median = 5.0)
-* **Response Compliance**: Achieved a **100% verbal response rate** among selected students during questioning sessions without peer-confrontation tension.
-
-### Citation
-If you use ClassSpinner in your teaching, research, or publication, please cite our work:
-
-```bibtex
-@article{ClassSpinner2026,
-  title     = {ClassSpinner: A Gamified Random Selection Tool for Classroom Participation Management},
-  author    = {Kuswardayan, Imam and Yuhana, Umi Laili and Shiddiqi, Ary Mazharuddin and Fabroyir, Hadziq and Anwar, Misita and Liliana, Dewi Yanti},
-  journal   = {SoftwareX},
-  year      = {2026},
-  publisher = {Elsevier},
-  url       = {https://github.com/ikuswardayan/ClassSpinner/tree/v1.0.0}
-}
-```
+*Note: These results reflect descriptive observations and self-reported student perceptions from a single cohort rather than a controlled causal comparison.*
 
 ---
 
-## 📄 License & Support
+## 9. Versioning & Contribution Guidelines
 
-* **License**: Open-source under the [MIT License](LICENSE).
-* **Release**: Official Release [v1.0.0](https://github.com/ikuswardayan/ClassSpinner/releases/tag/v1.0.0) (Git commit hash `0a7bfc3`).
-* **Support & Contact**: Imam Kuswardayan (`imam@its.ac.id`) — Department of Informatics, Institut Teknologi Sepuluh Nopember (ITS), Surabaya, Indonesia.
+- **Versioning:** ClassSpinner follows Semantic Versioning (`MAJOR.MINOR.PATCH`). Release `v1.0.1` corresponds to the finalized SoftwareX manuscript (`SOFTX-D-26-01024`), updating documentation and aligning repository descriptions with the manuscript while preserving incremental commit history after `v1.0.0`.
+- **Contributing:** Bug reports, feature suggestions, and pull requests are welcome via GitHub Issues and Pull Requests at https://github.com/ikuswardayan/ClassSpinner. Please describe steps to reproduce for bugs and test changes across at least two modern browsers before submitting a PR.
+- **Support Contact:** `yuhana@if.its.ac.id`, `kuswardayan@if.its.ac.id`
 
