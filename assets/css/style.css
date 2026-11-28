@@ -62,9 +62,16 @@ body {
   font-size: 0.75rem;
   letter-spacing: 0.5px;
   background-color: #f8f9fa;
+  color: #2b2d42 !important;
   border-bottom: 2px solid #e9ecef;
   vertical-align: middle;
   box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+/* Validation styling inside participant table */
+.table .form-control.is-invalid {
+  border: 1.5px solid #dc3545 !important;
+  background-color: #fff5f5 !important;
 }
 
 /* Inputs inside table - Override Bootstrap */

@@ -130,8 +130,9 @@
         <div class="d-none d-md-block text-muted small">
           <kbd class="bg-white border text-dark shadow-sm me-1">Space</kbd> or click button to spin
         </div>
-        <div class="d-flex gap-3 ms-auto">
-          <button id="btnResetSelection" class="btn btn-light border shadow-sm text-muted"
+        <div class="d-flex gap-3 ms-auto align-items-center">
+          <span id="eligibleStatusBadge" class="badge rounded-pill text-bg-light border text-dark px-3 py-2 d-none d-sm-inline-flex align-items-center" aria-live="polite">Eligible: 0 / 0</span>
+          <button id="btnResetSelection" class="btn btn-light border shadow-sm text-dark"
             title="Reset included = present" aria-label="Reset selection eligibility for all present participants">
             <i class="bi bi-arrow-repeat"></i> Reset Inclusion
           </button>
@@ -176,7 +177,7 @@
   </div>
 
   <!-- Modal slot machine -->
-  <div class="modal fade" id="modalSlot" tabindex="-1" aria-hidden="true" data-bs-backdrop="static">
+  <div class="modal fade" id="modalSlot" tabindex="-1" aria-hidden="true" data-bs-keyboard="true">
     <div class="modal-dialog modal-dialog-centered" style="max-width: 55%;">
       <div class="modal-content border-0 shadow-lg" style="background: transparent;">
         <div class="modal-body p-0">

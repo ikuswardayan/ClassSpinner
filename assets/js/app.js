@@ -1,243 +1,76 @@
-// app.js - handles data, UI, LocalStorage and draw logic
+// app.js - handles data, UI, LocalStorage, RFC 4180 CSV, validation, Web Audio, and draw logic (v1.1.0)
 $(function () {
   const STORAGE_KEY = "class_spinner_data_v1";
   const SAMPLE_FILE = "sample.json";
-
-  const DEFAULT_SAMPLE_DATA = [
-    {
-      "id": 1,
-      "idNumber": "7025241001",
-      "name": "Achmad Bisri",
-      "isPresent": true,
-      "isIncluded": true,
-      "timesSelected": 0,
-      "timesAnswered": 0,
-      "timesCorrect": 0
-    },
-    {
-      "id": 2,
-      "idNumber": "7025241002",
-      "name": "Windi Eka Yulia Retnani",
-      "isPresent": true,
-      "isIncluded": true,
-      "timesSelected": 0,
-      "timesAnswered": 0,
-      "timesCorrect": 0
-    },
-    {
-      "id": 3,
-      "idNumber": "7025241003",
-      "name": "Erwin Duadja Betha Sasana",
-      "isPresent": true,
-      "isIncluded": true,
-      "timesSelected": 0,
-      "timesAnswered": 0,
-      "timesCorrect": 0
-    },
-    {
-      "id": 4,
-      "idNumber": "7025241004",
-      "name": "Rony Wijanarko",
-      "isPresent": true,
-      "isIncluded": true,
-      "timesSelected": 0,
-      "timesAnswered": 0,
-      "timesCorrect": 0
-    },
-    {
-      "id": 5,
-      "idNumber": "7025241005",
-      "name": "Doni Setio Pambudi",
-      "isPresent": true,
-      "isIncluded": true,
-      "timesSelected": 0,
-      "timesAnswered": 0,
-      "timesCorrect": 0
-    },
-    {
-      "id": 6,
-      "idNumber": "7025241006",
-      "name": "Agung Mustika Rizki",
-      "isPresent": true,
-      "isIncluded": true,
-      "timesSelected": 0,
-      "timesAnswered": 0,
-      "timesCorrect": 0
-    },
-    {
-      "id": 7,
-      "idNumber": "7025241007",
-      "name": "Januar Adi Putra",
-      "isPresent": true,
-      "isIncluded": true,
-      "timesSelected": 0,
-      "timesAnswered": 0,
-      "timesCorrect": 0
-    },
-    {
-      "id": 8,
-      "idNumber": "7025241008",
-      "name": "Yunita Ardilla",
-      "isPresent": true,
-      "isIncluded": true,
-      "timesSelected": 0,
-      "timesAnswered": 0,
-      "timesCorrect": 0
-    },
-    {
-      "id": 9,
-      "idNumber": "7025241009",
-      "name": "Setiawan Budiman",
-      "isPresent": true,
-      "isIncluded": true,
-      "timesSelected": 0,
-      "timesAnswered": 0,
-      "timesCorrect": 0
-    },
-    {
-      "id": 10,
-      "idNumber": "7025241010",
-      "name": "Iska Yanuartanti",
-      "isPresent": true,
-      "isIncluded": true,
-      "timesSelected": 0,
-      "timesAnswered": 0,
-      "timesCorrect": 0
-    },
-    {
-      "id": 11,
-      "idNumber": "7025241011",
-      "name": "Agus Muliantara",
-      "isPresent": true,
-      "isIncluded": true,
-      "timesSelected": 0,
-      "timesAnswered": 0,
-      "timesCorrect": 0
-    },
-    {
-      "id": 12,
-      "idNumber": "7025241012",
-      "name": "Andy Rachman",
-      "isPresent": true,
-      "isIncluded": true,
-      "timesSelected": 0,
-      "timesAnswered": 0,
-      "timesCorrect": 0
-    },
-    {
-      "id": 13,
-      "idNumber": "7025242013",
-      "name": "Rizqy Ahsana Putri",
-      "isPresent": true,
-      "isIncluded": true,
-      "timesSelected": 0,
-      "timesAnswered": 0,
-      "timesCorrect": 0
-    },
-    {
-      "id": 14,
-      "idNumber": "7025241014",
-      "name": "I Komang Ari Mogi",
-      "isPresent": true,
-      "isIncluded": true,
-      "timesSelected": 0,
-      "timesAnswered": 0,
-      "timesCorrect": 0
-    },
-    {
-      "id": 15,
-      "idNumber": "7025241015",
-      "name": "Ach. Arif Alfin",
-      "isPresent": true,
-      "isIncluded": true,
-      "timesSelected": 0,
-      "timesAnswered": 0,
-      "timesCorrect": 0
-    },
-    {
-      "id": 16,
-      "idNumber": "7025241016",
-      "name": "Dava Aulia",
-      "isPresent": true,
-      "isIncluded": true,
-      "timesSelected": 0,
-      "timesAnswered": 0,
-      "timesCorrect": 0
-    },
-    {
-      "id": 17,
-      "idNumber": "7025241017",
-      "name": "Imam Kuswardayan",
-      "isPresent": true,
-      "isIncluded": true,
-      "timesSelected": 0,
-      "timesAnswered": 0,
-      "timesCorrect": 0
-    },
-    {
-      "id": 18,
-      "idNumber": "7025241018",
-      "name": "Moh. Muzayyin Amrulloh",
-      "isPresent": true,
-      "isIncluded": true,
-      "timesSelected": 0,
-      "timesAnswered": 0,
-      "timesCorrect": 0
-    },
-    {
-      "id": 19,
-      "idNumber": "7025241019",
-      "name": "Edi Junaedi",
-      "isPresent": true,
-      "isIncluded": true,
-      "timesSelected": 0,
-      "timesAnswered": 0,
-      "timesCorrect": 0
-    },
-    {
-      "id": 20,
-      "idNumber": "7025241020",
-      "name": "Amirullah",
-      "isPresent": true,
-      "isIncluded": true,
-      "timesSelected": 0,
-      "timesAnswered": 0,
-      "timesCorrect": 0
-    },
-    {
-      "id": 21,
-      "idNumber": "7025241021",
-      "name": "Fahmi Syuhada",
-      "isPresent": true,
-      "isIncluded": true,
-      "timesSelected": 0,
-      "timesAnswered": 0,
-      "timesCorrect": 0
-    }
+  const REQUIRED_CSV_HEADERS = [
+    "id",
+    "idNumber",
+    "name",
+    "isPresent",
+    "isIncluded",
+    "timesSelected",
+    "timesAnswered",
+    "timesCorrect"
   ];
+
+  // Synthetic demonstration roster (zero real student PII)
+  const DEFAULT_SAMPLE_DATA = [
+    { id: 1, idNumber: "2026001001", name: "Alya Pratama", isPresent: true, isIncluded: true, timesSelected: 0, timesAnswered: 0, timesCorrect: 0 },
+    { id: 2, idNumber: "2026001002", name: "Budi Santoso", isPresent: true, isIncluded: true, timesSelected: 0, timesAnswered: 0, timesCorrect: 0 },
+    { id: 3, idNumber: "2026001003", name: "Citra Lestari", isPresent: true, isIncluded: true, timesSelected: 0, timesAnswered: 0, timesCorrect: 0 },
+    { id: 4, idNumber: "2026001004", name: "Dimas Wijaya", isPresent: true, isIncluded: true, timesSelected: 0, timesAnswered: 0, timesCorrect: 0 },
+    { id: 5, idNumber: "2026001005", name: "Eka Putri", isPresent: true, isIncluded: true, timesSelected: 0, timesAnswered: 0, timesCorrect: 0 },
+    { id: 6, idNumber: "2026001006", name: "Fajar Nugroho", isPresent: true, isIncluded: true, timesSelected: 0, timesAnswered: 0, timesCorrect: 0 },
+    { id: 7, idNumber: "2026001007", name: "Gita Maharani", isPresent: true, isIncluded: true, timesSelected: 0, timesAnswered: 0, timesCorrect: 0 },
+    { id: 8, idNumber: "2026001008", name: "Hendra Kusuma", isPresent: true, isIncluded: true, timesSelected: 0, timesAnswered: 0, timesCorrect: 0 },
+    { id: 9, idNumber: "2026001009", name: "Intan Permata", isPresent: true, isIncluded: true, timesSelected: 0, timesAnswered: 0, timesCorrect: 0 },
+    { id: 10, idNumber: "2026001010", name: "Joko Saputra", isPresent: true, isIncluded: true, timesSelected: 0, timesAnswered: 0, timesCorrect: 0 },
+    { id: 11, idNumber: "2026001011", name: "Kirana Dewi", isPresent: true, isIncluded: true, timesSelected: 0, timesAnswered: 0, timesCorrect: 0 },
+    { id: 12, idNumber: "2026001012", name: "Lukman Hakim", isPresent: true, isIncluded: true, timesSelected: 0, timesAnswered: 0, timesCorrect: 0 },
+    { id: 13, idNumber: "2026001013", name: "Maya Sari", isPresent: true, isIncluded: true, timesSelected: 0, timesAnswered: 0, timesCorrect: 0 },
+    { id: 14, idNumber: "2026001014", name: "Nanda Kurniawan", isPresent: true, isIncluded: true, timesSelected: 0, timesAnswered: 0, timesCorrect: 0 },
+    { id: 15, idNumber: "2026001015", name: "Olivia Hartono", isPresent: true, isIncluded: true, timesSelected: 0, timesAnswered: 0, timesCorrect: 0 },
+    { id: 16, idNumber: "2026001016", name: "Putra Ramadhan", isPresent: true, isIncluded: true, timesSelected: 0, timesAnswered: 0, timesCorrect: 0 },
+    { id: 17, idNumber: "2026001017", name: "Qori Azzahra", isPresent: true, isIncluded: true, timesSelected: 0, timesAnswered: 0, timesCorrect: 0 },
+    { id: 18, idNumber: "2026001018", name: "Rafi Hidayat", isPresent: true, isIncluded: true, timesSelected: 0, timesAnswered: 0, timesCorrect: 0 },
+    { id: 19, idNumber: "2026001019", name: "Sinta Wulandari", isPresent: true, isIncluded: true, timesSelected: 0, timesAnswered: 0, timesCorrect: 0 },
+    { id: 20, idNumber: "2026001020", name: "Taufik Rahman", isPresent: true, isIncluded: true, timesSelected: 0, timesAnswered: 0, timesCorrect: 0 }
+  ];
+
+  // Fallback in-memory data cache if localStorage is disabled/fails
+  let inMemoryData = null;
+  let isSpinning = false;
+  let activeSpinTimers = [];
+
+  function cloneDefaultSample() {
+    return DEFAULT_SAMPLE_DATA.map(item => ({ ...item }));
+  }
 
   function loadSampleToLocal() {
     const d = $.Deferred();
     $.getJSON(SAMPLE_FILE)
       .done(data => {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(data)); } catch (e) { console.warn(e); }
+        saveData(data);
         d.resolve(data);
       })
       .fail(() => {
-        try { localStorage.setItem(STORAGE_KEY, JSON.stringify(DEFAULT_SAMPLE_DATA)); } catch (e) { console.warn(e); }
-        d.resolve(DEFAULT_SAMPLE_DATA);
+        const fallback = cloneDefaultSample();
+        saveData(fallback);
+        d.resolve(fallback);
       });
     return d.promise();
   }
-
-  // Fallback in-memory data cache if localStorage is disabled/fails
-  let inMemoryData = null;
 
   function getData() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
       if (!raw) return inMemoryData;
-      try { return JSON.parse(raw); } catch (e) { return inMemoryData; }
+      try {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : inMemoryData;
+      } catch (e) {
+        return inMemoryData;
+      }
     } catch (e) {
       console.warn("localStorage read failed, using in-memory cache:", e);
       return inMemoryData;
@@ -261,7 +94,7 @@ $(function () {
     if (isError) {
       $toast.removeClass("text-bg-dark text-bg-success").addClass("text-bg-danger");
     } else {
-      $toast.removeClass("text-bg-dark text-bg-danger").addClass("text-bg-dark");
+      $toast.removeClass("text-bg-danger text-bg-success").addClass("text-bg-dark");
     }
     const toast = bootstrap.Toast.getOrCreateInstance($toast[0]);
     toast.show();
@@ -280,15 +113,123 @@ $(function () {
     const modal = bootstrap.Modal.getInstance($("#modalConfirm")[0]);
     if (modal) modal.hide();
     if (typeof pendingConfirmCallback === "function") {
-      pendingConfirmCallback();
+      const cb = pendingConfirmCallback;
       pendingConfirmCallback = null;
+      cb();
     }
   });
 
+  $("#modalConfirm").on("hidden.bs.modal", function () {
+    pendingConfirmCallback = null;
+  });
+
+  function escapeHtml(str) {
+    return String(str ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  // ==========================================
+  // Validation & Pool State Helpers
+  // ==========================================
+  function validateRosterData(data) {
+    const idCounts = new Map();
+    const duplicateIds = new Set();
+    const blankNameRowIds = new Set();
+
+    (data || []).forEach(row => {
+      const normalizedId = String(row.idNumber ?? "").trim().toLowerCase();
+      if (normalizedId !== "") {
+        const nextCount = (idCounts.get(normalizedId) || 0) + 1;
+        idCounts.set(normalizedId, nextCount);
+        if (nextCount > 1) {
+          duplicateIds.add(normalizedId);
+        }
+      }
+      if (String(row.name ?? "").trim() === "") {
+        blankNameRowIds.add(row.id);
+      }
+    });
+
+    return { duplicateIds, blankNameRowIds };
+  }
+
+  function applyValidationHighlights(data) {
+    const { duplicateIds, blankNameRowIds } = validateRosterData(data);
+    $("#participantTable tbody tr").each(function () {
+      const $row = $(this);
+      const rowId = Number($row.attr("data-id"));
+      const $idInput = $row.find(".id-number-input");
+      const $nameInput = $row.find(".name-input");
+
+      const normalizedId = String($idInput.val() ?? "").trim().toLowerCase();
+      if (normalizedId !== "" && duplicateIds.has(normalizedId)) {
+        $idInput
+          .addClass("is-invalid")
+          .attr("aria-invalid", "true")
+          .attr("title", "Duplicate student ID number detected");
+      } else {
+        $idInput
+          .removeClass("is-invalid")
+          .removeAttr("aria-invalid")
+          .removeAttr("title");
+      }
+
+      if (blankNameRowIds.has(rowId)) {
+        $nameInput
+          .addClass("is-invalid")
+          .attr("aria-invalid", "true")
+          .attr("title", "Student name cannot be blank");
+      } else {
+        $nameInput
+          .removeClass("is-invalid")
+          .removeAttr("aria-invalid")
+          .removeAttr("title");
+      }
+    });
+    return { duplicateIds, blankNameRowIds };
+  }
+
+  function updateDrawButtonState(data, notifyIfExhausted = false) {
+    const rows = data || [];
+    const presentCount = rows.filter(p => p.isPresent).length;
+    const eligibleCount = rows.filter(p => p.isPresent && p.isIncluded).length;
+    const $btn = $("#btnStartDraw");
+    const $badge = $("#eligibleStatusBadge");
+
+    if ($badge.length) {
+      $badge.text(`Eligible: ${eligibleCount} / ${presentCount}`);
+      if (rows.length > 0 && eligibleCount === 0) {
+        $badge.removeClass("text-bg-light text-dark").addClass("text-bg-warning text-dark");
+      } else {
+        $badge.removeClass("text-bg-warning").addClass("text-bg-light text-dark");
+      }
+    }
+
+    if (eligibleCount === 0 || isSpinning) {
+      $btn
+        .prop("disabled", true)
+        .attr("aria-disabled", "true")
+        .removeClass("pulsate-effect")
+        .attr("title", eligibleCount === 0 ? "Eligible pool exhausted. Please reset inclusion." : "Selection in progress...");
+      if (notifyIfExhausted && rows.length > 0 && eligibleCount === 0) {
+        showAppToast("Eligible pool exhausted. Please reset inclusion.", true);
+      }
+    } else {
+      $btn
+        .prop("disabled", false)
+        .attr("aria-disabled", "false")
+        .addClass("pulsate-effect")
+        .attr("title", "Spin the wheel");
+    }
+  }
+
   function ensureData() {
-    let data = getData();
+    const data = getData();
     if (!data || data.length === 0) {
-      // Empty state support: show empty table rather than forced sample data
       renderTable([]);
     } else {
       renderTable(data);
@@ -299,9 +240,10 @@ $(function () {
     const $tableBody = $("#participantTable tbody");
     const $emptyState = $("#emptyState");
     $tableBody.empty();
-    
+
     if (!data || data.length === 0) {
       $emptyState.removeClass("d-none");
+      updateDrawButtonState([]);
       return;
     }
     $emptyState.addClass("d-none");
@@ -309,40 +251,70 @@ $(function () {
     data.forEach((row, index) => {
       const tableRow = $("<tr>").attr("data-id", row.id);
       tableRow.append(`<td class="align-middle">${index + 1}</td>`);
-      tableRow.append(`<td class="align-middle"><input class="form-control id-number-input" data-field="idNumber" value="${escapeHtml(row.idNumber)}"></td>`);
-      tableRow.append(`<td class="align-middle"><input class="form-control name-input" data-field="name" value="${escapeHtml(row.name)}"></td>`);
-      tableRow.append(`<td class="text-center align-middle"><input type="checkbox" class="check-present" ${row.isPresent ? "checked" : ""}></td>`);
-      tableRow.append(`<td class="text-center align-middle"><input type="checkbox" class="check-included" ${row.isIncluded ? "checked" : ""}></td>`);
+      tableRow.append(`<td class="align-middle"><input class="form-control id-number-input" data-field="idNumber" value="${escapeHtml(row.idNumber)}" aria-label="ID Number for row ${index + 1}"></td>`);
+      tableRow.append(`<td class="align-middle"><input class="form-control name-input" data-field="name" value="${escapeHtml(row.name)}" aria-label="Name for row ${index + 1}"></td>`);
+      tableRow.append(`<td class="text-center align-middle"><input type="checkbox" class="check-present" aria-label="Present" ${row.isPresent ? "checked" : ""}></td>`);
+      tableRow.append(`<td class="text-center align-middle"><input type="checkbox" class="check-included" aria-label="Included" ${row.isIncluded ? "checked" : ""}></td>`);
       tableRow.append(`<td class="text-center align-middle count-selected">${row.timesSelected}</td>`);
-      tableRow.append(`<td class="align-middle"><input type="number" min="0" class="form-control form-control-sm count-answered text-center" value="${row.timesAnswered}"></td>`);
-      tableRow.append(`<td class="align-middle"><input type="number" min="0" class="form-control form-control-sm count-correct text-center" value="${row.timesCorrect}"></td>`);
-      tableRow.append(`<td class="align-middle text-end"><button class="btn btn-sm btn-outline-danger btn-delete" title="Delete participant"><i class="bi bi-trash-fill"></i></button></td>`);
+      tableRow.append(`<td class="align-middle"><input type="number" min="0" class="form-control form-control-sm count-answered text-center" aria-label="Times answered" value="${row.timesAnswered}"></td>`);
+      tableRow.append(`<td class="align-middle"><input type="number" min="0" class="form-control form-control-sm count-correct text-center" aria-label="Times correct" value="${row.timesCorrect}"></td>`);
+      tableRow.append(`<td class="align-middle text-end"><button class="btn btn-sm btn-outline-danger btn-delete" title="Delete participant" aria-label="Delete participant"><i class="bi bi-trash-fill"></i></button></td>`);
       $tableBody.append(tableRow);
     });
+
+    applyValidationHighlights(data);
+    updateDrawButtonState(data);
   }
 
-  function escapeHtml(str) { return (str + "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
-
-  // update a single field then save
-  $("#participantTable").on("change keyup", "input,textarea", function (e) {
-    const $currentRow = $(this).closest("tr");
+  // Real-time update and validation on inline table inputs
+  $("#participantTable").on("input change", "input,textarea", function (e) {
+    const $input = $(this);
+    const $currentRow = $input.closest("tr");
     const rowId = Number($currentRow.attr("data-id"));
-    let data = getData() || [];
+    const data = getData() || [];
     const participantRow = data.find(record => record.id === rowId);
     if (!participantRow) return;
-    if ($(this).is(":checkbox")) {
-      if ($(this).hasClass("check-present")) participantRow.isPresent = $(this).prop("checked");
-      if ($(this).hasClass("check-included")) participantRow.isIncluded = $(this).prop("checked");
-    } else {
-      const fieldName = $(this).data("field");
-      if (fieldName) participantRow[fieldName] = $(this).val();
-      else if ($(this).hasClass("count-answered")) participantRow.timesAnswered = Number($(this).val()) || 0;
-      else if ($(this).hasClass("count-correct")) participantRow.timesCorrect = Number($(this).val()) || 0;
+
+    let eligibilityChanged = false;
+    const fieldName = $input.data("field");
+
+    if ($input.is(":checkbox")) {
+      if ($input.hasClass("check-present")) {
+        participantRow.isPresent = $input.prop("checked");
+        eligibilityChanged = true;
+      }
+      if ($input.hasClass("check-included")) {
+        participantRow.isIncluded = $input.prop("checked");
+        eligibilityChanged = true;
+      }
+    } else if (fieldName) {
+      participantRow[fieldName] = $input.val();
+    } else if ($input.hasClass("count-answered")) {
+      participantRow.timesAnswered = Math.max(0, Math.floor(Number($input.val()) || 0));
+    } else if ($input.hasClass("count-correct")) {
+      participantRow.timesCorrect = Math.max(0, Math.floor(Number($input.val()) || 0));
     }
+
     saveData(data);
+    const { duplicateIds, blankNameRowIds } = applyValidationHighlights(data);
+
+    if (e.type === "change") {
+      if (fieldName === "idNumber") {
+        const trimmedId = String(participantRow.idNumber ?? "").trim();
+        if (trimmedId !== "" && duplicateIds.has(trimmedId.toLowerCase())) {
+          showAppToast(`Warning: Duplicate student ID "${trimmedId}" detected.`, true);
+        }
+      } else if (fieldName === "name" && blankNameRowIds.has(rowId)) {
+        showAppToast("Warning: Student name cannot be blank.", true);
+      }
+    }
+
+    if (eligibilityChanged) {
+      updateDrawButtonState(data, true);
+    }
   });
 
-  // delete single participant
+  // Delete single participant
   $("#participantTable").on("click", ".btn-delete", function () {
     const $currentRow = $(this).closest("tr");
     const rowId = Number($currentRow.attr("data-id"));
@@ -355,9 +327,9 @@ $(function () {
     });
   });
 
-  // add new participant
+  // Add new participant
   $("#btnAddParticipant").on("click", function () {
-    let data = getData() || [];
+    const data = getData() || [];
     const newId = data.length ? Math.max(...data.map(participant => participant.id)) + 1 : 1;
     const newParticipant = {
       id: newId,
@@ -372,10 +344,10 @@ $(function () {
     data.push(newParticipant);
     saveData(data);
     renderTable(data);
-    setTimeout(() => { $(`#participantTable tbody tr[data-id='${newId}'] .name-input`).focus(); }, 50);
+    setTimeout(() => { $(`#participantTable tbody tr[data-id='${newId}'] .name-input`).focus().select(); }, 50);
   });
 
-  // load sample data action
+  // Load sample data action
   function handleLoadSample() {
     loadSampleToLocal().then(loadedData => {
       renderTable(loadedData);
@@ -393,7 +365,7 @@ $(function () {
     handleLoadSample();
   });
 
-  // clear all participants
+  // Clear all participants
   $("#btnClearAll").on("click", function () {
     showAppConfirm("Clear All Participants", "Are you sure you want to clear the entire participant roster? This cannot be undone.", () => {
       inMemoryData = [];
@@ -407,17 +379,20 @@ $(function () {
     });
   });
 
+  // ==========================================
+  // RFC 4180 CSV Export & Strict Validated Import
+  // ==========================================
   async function exportCSV() {
     const data = getData() || [];
     if (data.length === 0) {
       showAppToast("No participant data to export.", true);
       return;
     }
-    const headers = ["id", "idNumber", "name", "isPresent", "isIncluded", "timesSelected", "timesAnswered", "timesCorrect"];
+    const headers = REQUIRED_CSV_HEADERS;
     const rows = data.map(participant => headers.map(header => {
       let value = participant[header];
       if (typeof value === "boolean") value = value ? "1" : "0";
-      return `"${String(value).replace(/"/g, '""')}"`;
+      return `"${String(value ?? "").replace(/"/g, '""')}"`;
     }).join(","));
     const csvContent = [headers.join(","), ...rows].join("\n");
 
@@ -448,7 +423,7 @@ $(function () {
         const link = document.createElement("a");
         link.setAttribute("href", url);
         link.setAttribute("download", "participants.csv");
-        link.style.visibility = 'hidden';
+        link.style.visibility = "hidden";
         document.body.appendChild(link);
         link.click();
         document.body.removeChild(link);
@@ -461,12 +436,99 @@ $(function () {
     }
   }
 
-  // Export CSV
   $("#btnExportCSV").on("click", function () {
     exportCSV();
   });
 
-  // Import CSV with Overwrite Warning
+  function splitCSVLineStrict(line, lineNumber) {
+    const result = [];
+    let current = "";
+    let inQuotes = false;
+    let fieldStarted = false;
+
+    for (let charIndex = 0; charIndex < line.length; charIndex++) {
+      const char = line[charIndex];
+      if (inQuotes) {
+        if (char === '"') {
+          if (line[charIndex + 1] === '"') {
+            current += '"';
+            charIndex++;
+          } else {
+            inQuotes = false;
+            const nextChar = line[charIndex + 1];
+            if (nextChar !== undefined && nextChar !== ",") {
+              throw new Error(`Malformed CSV: unexpected character after closing quote on line ${lineNumber}.`);
+            }
+          }
+        } else {
+          current += char;
+        }
+      } else {
+        if (char === '"') {
+          if (fieldStarted && current.trim() !== "") {
+            throw new Error(`Malformed CSV: unescaped quote inside field on line ${lineNumber}.`);
+          }
+          inQuotes = true;
+          fieldStarted = true;
+        } else if (char === ",") {
+          result.push(current);
+          current = "";
+          fieldStarted = false;
+        } else {
+          current += char;
+          fieldStarted = true;
+        }
+      }
+    }
+
+    if (inQuotes) {
+      throw new Error(`Malformed CSV: unclosed quotation mark on line ${lineNumber}.`);
+    }
+
+    result.push(current);
+    return result;
+  }
+
+  function parseCSV(text) {
+    if (typeof text !== "string" || text.trim() === "") {
+      throw new Error("Malformed CSV: file is empty.");
+    }
+    const cleanText = text.replace(/^\uFEFF/, "");
+    const rawLines = cleanText.split(/\r?\n/);
+    const nonEmptyLines = [];
+    rawLines.forEach((rawLine, idx) => {
+      if (rawLine.trim() !== "") {
+        nonEmptyLines.push({ text: rawLine, lineNumber: idx + 1 });
+      }
+    });
+
+    if (nonEmptyLines.length === 0) {
+      throw new Error("Malformed CSV: file contains no rows.");
+    }
+
+    const headerRow = splitCSVLineStrict(nonEmptyLines[0].text, nonEmptyLines[0].lineNumber).map(h => h.trim());
+    const missingHeaders = REQUIRED_CSV_HEADERS.filter(req => !headerRow.includes(req));
+    if (missingHeaders.length > 0) {
+      throw new Error(`Malformed CSV: missing required column header(s): ${missingHeaders.join(", ")}.`);
+    }
+
+    const resultArray = [];
+    for (let i = 1; i < nonEmptyLines.length; i++) {
+      const { text: lineText, lineNumber } = nonEmptyLines[i];
+      const parts = splitCSVLineStrict(lineText, lineNumber);
+      if (parts.length !== headerRow.length) {
+        throw new Error(`Malformed CSV: expected ${headerRow.length} columns on line ${lineNumber}, found ${parts.length}.`);
+      }
+      const record = {};
+      for (let columnIndex = 0; columnIndex < headerRow.length; columnIndex++) {
+        record[headerRow[columnIndex]] = parts[columnIndex];
+      }
+      resultArray.push(record);
+    }
+    return resultArray;
+  }
+
+  // Import CSV with strict RFC 4180 validation and overwrite confirmation
   $("#fileImport").on("change", function (e) {
     const file = e.target.files[0];
     if (!file) return;
@@ -478,25 +540,37 @@ $(function () {
         const fileText = event.target.result;
         try {
           const parsedData = parseCSV(fileText);
-          if (parsedData.length) {
-            const data = parsedData.map((record, index) => ({
-              id: Number(record.id) || (index + 1),
-              idNumber: record.idNumber || "",
-              name: record.name || "",
-              isPresent: record.isPresent === "1" || record.isPresent === "true" || record.isPresent === true,
-              isIncluded: record.isIncluded === "1" || record.isIncluded === "true" || record.isIncluded === true,
-              timesSelected: Number(record.timesSelected) || 0,
-              timesAnswered: Number(record.timesAnswered) || 0,
-              timesCorrect: Number(record.timesCorrect) || 0
-            }));
-            saveData(data);
-            renderTable(data);
-            showAppToast(`Successfully imported ${data.length} participants.`);
+          if (parsedData.length === 0) {
+            showAppToast("Imported CSV file contained no participant records. Existing roster kept intact.", true);
+            return;
+          }
+
+          const data = parsedData.map((record, index) => ({
+            id: Number(record.id) || (index + 1),
+            idNumber: String(record.idNumber ?? "").trim(),
+            name: String(record.name ?? "").trim(),
+            isPresent: record.isPresent === "1" || String(record.isPresent).toLowerCase() === "true" || record.isPresent === true,
+            isIncluded: record.isIncluded === "1" || String(record.isIncluded).toLowerCase() === "true" || record.isIncluded === true,
+            timesSelected: Math.max(0, Math.floor(Number(record.timesSelected) || 0)),
+            timesAnswered: Math.max(0, Math.floor(Number(record.timesAnswered) || 0)),
+            timesCorrect: Math.max(0, Math.floor(Number(record.timesCorrect) || 0))
+          }));
+
+          saveData(data);
+          renderTable(data);
+
+          const { duplicateIds, blankNameRowIds } = validateRosterData(data);
+          const warnings = [];
+          if (duplicateIds.size > 0) warnings.push(`${duplicateIds.size} duplicate ID(s)`);
+          if (blankNameRowIds.size > 0) warnings.push(`${blankNameRowIds.size} blank name(s)`);
+
+          if (warnings.length > 0) {
+            showAppToast(`Imported ${data.length} participants with warnings: ${warnings.join(" and ")} highlighted in red.`, true);
           } else {
-            showAppToast("Imported CSV file contained no records.", true);
+            showAppToast(`Successfully imported ${data.length} participants.`);
           }
         } catch (errorMessage) {
-          showAppToast("Failed to import CSV: " + errorMessage.message, true);
+          showAppToast(`Import rejected — ${errorMessage.message}`, true);
         }
       };
       reader.readAsText(file, "UTF-8");
@@ -509,48 +583,20 @@ $(function () {
         `Importing this CSV file will replace all ${currentData.length} currently loaded participants. Do you wish to continue?`,
         proceedImport
       );
+      $("#fileImport").val("");
     } else {
       proceedImport();
     }
   });
 
-  // parse simple CSV into array of objects (assumes header row)
-  function parseCSV(text) {
-    const lines = text.split(/\r?\n/).filter(line => line.trim() !== "");
-    if (lines.length === 0) return [];
-    const headerRow = splitCSVLine(lines[0]);
-    const resultArray = [];
-    for (let lineIndex = 1; lineIndex < lines.length; lineIndex++) {
-      const parts = splitCSVLine(lines[lineIndex]);
-      const record = {};
-      for (let columnIndex = 0; columnIndex < headerRow.length; columnIndex++) {
-        record[headerRow[columnIndex].trim()] = parts[columnIndex] !== undefined ? parts[columnIndex] : "";
-      }
-      resultArray.push(record);
-    }
-    return resultArray;
-  }
-
-  function splitCSVLine(line) {
-    const result = [];
-    let current = "", inQuotes = false;
-    for (let charIndex = 0; charIndex < line.length; charIndex++) {
-      const char = line[charIndex];
-      if (char === '"') {
-        if (inQuotes && line[charIndex + 1] === '"') { current += '"'; charIndex++; continue; }
-        inQuotes = !inQuotes; continue;
-      }
-      if (char === ',' && !inQuotes) { result.push(current); current = ""; continue; }
-      current += char;
-    }
-    result.push(current);
-    return result;
-  }
-
   // btnResetSelection: set isIncluded = isPresent for all rows
   $("#btnResetSelection").on("click", function () {
     const data = getData() || [];
-    data.forEach(participant => participant.isIncluded = !!participant.isPresent);
+    if (data.length === 0) {
+      showAppToast("No participants loaded to reset.", true);
+      return;
+    }
+    data.forEach(participant => { participant.isIncluded = !!participant.isPresent; });
     saveData(data);
     renderTable(data);
     showAppToast("Selection eligibility reset for all present students.");
@@ -592,7 +638,6 @@ $(function () {
 
       osc.type = "triangle";
       const now = ctx.currentTime;
-      // Rapid pitch drop simulates crisp mechanical reel click
       osc.frequency.setValueAtTime(650, now);
       osc.frequency.exponentialRampToValueAtTime(160, now + 0.035);
 
@@ -615,7 +660,6 @@ $(function () {
       const ctx = getAudioContext();
       if (!ctx) return;
 
-      // Arpeggiated victory chord: C5 (523.25Hz), E5 (659.25Hz), G5 (783.99Hz), C6 (1046.50Hz)
       const chordNotes = [523.25, 659.25, 783.99, 1046.50];
       const noteDelay = 0.10;
       const noteDuration = 0.32;
@@ -667,7 +711,7 @@ $(function () {
     isAudioMuted = !isAudioMuted;
     try {
       localStorage.setItem(AUDIO_STORAGE_KEY, isAudioMuted ? "true" : "false");
-    } catch (e) {}
+    } catch (e) { /* ignore storage restrictions */ }
     updateAudioToggleUI();
     if (!isAudioMuted) {
       getAudioContext();
@@ -676,63 +720,103 @@ $(function () {
     showAppToast(isAudioMuted ? "Audio feedback muted." : "Audio feedback enabled.");
   });
 
-  // Draw/Lottery logic
-  $("#btnStartDraw").on("click", function () {
+  // ==========================================
+  // Unbiased Crypto PRNG & Cubic Decelerating Draw Logic
+  // ==========================================
+  function getSecureRandomIndex(poolSize) {
+    if (poolSize <= 1) return 0;
+    if (window.crypto && window.crypto.getRandomValues) {
+      const maxUint32 = 0x100000000;
+      const limit = maxUint32 - (maxUint32 % poolSize);
+      const buf = new Uint32Array(1);
+      let randVal;
+      do {
+        window.crypto.getRandomValues(buf);
+        randVal = buf[0];
+      } while (randVal >= limit);
+      return randVal % poolSize;
+    }
+    return Math.floor(Math.random() * poolSize);
+  }
+
+  function clearActiveSpinTimers() {
+    activeSpinTimers.forEach(timerId => clearTimeout(timerId));
+    activeSpinTimers = [];
+  }
+
+  function formatDisplayName(candidate) {
+    return (candidate && (candidate.name || candidate.idNumber)) || "Unnamed";
+  }
+
+  function triggerDraw() {
+    if (isSpinning) return;
+
     const data = getData() || [];
     const eligibleCandidates = data.filter(participant => participant.isIncluded && participant.isPresent);
     if (eligibleCandidates.length === 0) {
-      showAppToast("No eligible participants available. Click 'Reset Inclusion' to start a new round.", true);
+      showAppToast("Eligible pool exhausted. Please reset inclusion.", true);
+      updateDrawButtonState(data);
       return;
     }
 
-    // Unlock / resume Web Audio context on user draw gesture
+    isSpinning = true;
+    updateDrawButtonState(data);
     getAudioContext();
 
-    // Check for prefers-reduced-motion preference
-    const prefersReducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const spinDuration = prefersReducedMotion ? 120 : 2200;
 
-    // show slot modal
-    $("#modalSlot").modal("show");
-    const slotElements = [$("#slot1"), $("#slot2"), $("#slot3")];
-    const namePool = eligibleCandidates.map(candidate => candidate.name || candidate.idNumber);
-    let animationIntervals = [];
+    $("#slotResult").text("");
+    $("#slot1, #slot2, #slot3").removeClass("slot-winner").css("opacity", "");
+    const slotModal = bootstrap.Modal.getOrCreateInstance($("#modalSlot")[0]);
+    slotModal.show();
 
+    const slotElements = [$("#slot1"), $("#slot2"), $("#slot3")];
+    const namePool = eligibleCandidates.map(formatDisplayName);
+
+    clearActiveSpinTimers();
+
+    // Cubic ease-out deceleration schedule (step interval expands cubically from 45 ms to 260 ms)
     if (!prefersReducedMotion) {
-      slotElements.forEach((element, slotIndex) => {
-        animationIntervals[slotIndex] = setInterval(() => {
+      const startTime = Date.now();
+      const scheduleTick = () => {
+        if (!isSpinning) return;
+        const elapsed = Date.now() - startTime;
+        if (elapsed >= spinDuration) return;
+
+        const progress = Math.min(elapsed / spinDuration, 1);
+        slotElements.forEach(element => {
           const randomName = namePool[Math.floor(Math.random() * namePool.length)];
           element.text(randomName);
-          if (slotIndex === 1) {
-            playTickSound();
-          }
-        }, 80 + slotIndex * 20);
-      });
+        });
+        playTickSound();
+
+        const nextDelay = Math.round(45 + 215 * Math.pow(progress, 3));
+        if (elapsed + nextDelay < spinDuration) {
+          activeSpinTimers.push(setTimeout(scheduleTick, nextDelay));
+        }
+      };
+      scheduleTick();
     }
 
-    setTimeout(() => {
-      let winnerIndex;
-      if (window.crypto && window.crypto.getRandomValues) {
-        const cryptoArray = new Uint32Array(1);
-        window.crypto.getRandomValues(cryptoArray);
-        winnerIndex = cryptoArray[0] % eligibleCandidates.length;
-      } else {
-        winnerIndex = Math.floor(Math.random() * eligibleCandidates.length);
-      }
+    const revealTimer = setTimeout(() => {
+      if (!isSpinning) return;
+      clearActiveSpinTimers();
+
+      const winnerIndex = getSecureRandomIndex(eligibleCandidates.length);
       const winnerParticipant = eligibleCandidates[winnerIndex];
-
-      animationIntervals.forEach(interval => clearInterval(interval));
-
       const len = eligibleCandidates.length;
-      const topName = eligibleCandidates[(winnerIndex - 1 + len) % len].name;
-      const bottomName = eligibleCandidates[(winnerIndex + 1) % len].name;
+
+      const topName = formatDisplayName(eligibleCandidates[(winnerIndex - 1 + len) % len]);
+      const winnerName = formatDisplayName(winnerParticipant);
+      const bottomName = formatDisplayName(eligibleCandidates[(winnerIndex + 1) % len]);
 
       $("#slot1").text(topName).removeClass("slot-winner").css("opacity", "0.5");
-      $("#slot2").text(winnerParticipant.name).addClass("slot-winner").css("opacity", "1");
+      $("#slot2").text(winnerName).addClass("slot-winner").css("opacity", "1");
       $("#slot3").text(bottomName).removeClass("slot-winner").css("opacity", "0.5");
-      $("#slotResult").text(`Selected: ${winnerParticipant.name} (${winnerParticipant.idNumber})`);
+      const idSuffix = winnerParticipant.idNumber ? ` (${winnerParticipant.idNumber})` : "";
+      $("#slotResult").text(`Selected: ${winnerName}${idSuffix}`);
 
-      // Play procedural victory fanfare
       playFanfareSound();
 
       const fullData = getData() || [];
@@ -741,33 +825,63 @@ $(function () {
         selectedRow.timesSelected = Number(selectedRow.timesSelected || 0) + 1;
         selectedRow.isIncluded = false;
         saveData(fullData);
+        isSpinning = false;
         renderTable(fullData);
 
         const $selectedRow = $(`#participantTable tbody tr[data-id='${winnerParticipant.id}']`);
         if ($selectedRow.length) {
-          $selectedRow[0].scrollIntoView({ behavior: prefersReducedMotion ? 'auto' : 'smooth', block: 'center' });
+          $selectedRow[0].scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth", block: "center" });
           $selectedRow.find("td").addClass("highlight-selected");
           setTimeout(() => $selectedRow.find("td").removeClass("highlight-selected"), prefersReducedMotion ? 1500 : 4000);
         }
+
+        // Notify non-blockingly if this draw exhausted the current cycle pool
+        const remainingEligible = fullData.filter(p => p.isPresent && p.isIncluded).length;
+        if (remainingEligible === 0) {
+          showAppToast("Eligible pool exhausted. Please reset inclusion.", true);
+        }
+      } else {
+        isSpinning = false;
+        updateDrawButtonState(fullData);
       }
     }, spinDuration);
+
+    activeSpinTimers.push(revealTimer);
+  }
+
+  $("#btnStartDraw").on("click", function () {
+    triggerDraw();
   });
 
-  // Keyboard navigation support: Space or Enter hotkey to trigger spin when not in an input
+  // Keyboard navigation support: Spacebar to trigger spin when not typing in an input or modal
   $(document).on("keydown", function (e) {
-    if ((e.code === "Space" || e.key === " ") && !$(e.target).is("input, textarea, select, button")) {
+    const anyModalOpen = $(".modal.show").length > 0;
+    if ((e.code === "Space" || e.key === " ") && !anyModalOpen && !$(e.target).is("input, textarea, select, button, label")) {
       e.preventDefault();
-      $("#btnStartDraw").click();
+      triggerDraw();
     }
   });
 
-  // when modal hides, clear texts and styles
+  // Clean up spin timers & visual state whenever the slot modal closes (via Close button, backdrop, or Esc)
   $("#modalSlot").on("hidden.bs.modal", function () {
+    if (isSpinning) {
+      clearActiveSpinTimers();
+      isSpinning = false;
+      updateDrawButtonState(getData() || []);
+    }
     $("#slot1,#slot2,#slot3,#slotResult").text("");
     $("#slot1, #slot2, #slot3").removeClass("slot-winner").css("opacity", "");
   });
 
-  // initial load
+  // Expose core deterministic helpers for automated testing
+  window.ClassSpinnerCore = {
+    REQUIRED_CSV_HEADERS,
+    parseCSV,
+    validateRosterData,
+    getSecureRandomIndex
+  };
+
+  // Initial load
   updateAudioToggleUI();
   ensureData();
-});
+});
