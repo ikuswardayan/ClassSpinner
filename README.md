@@ -135,4 +135,4 @@ In an exploratory single-group observational field deployment in an undergraduat
   - `v1.0.1`: Documentation alignment covering all eleven SoftwareX README criteria.
   - `v1.1.0` *(current — corresponds to SoftwareX manuscript `SOFTX-D-26-01024`)*: Strict RFC 4180 CSV header/quote validation, real-time duplicate ID and blank name highlighting, automatic spin-button disabling on pool exhaustion, cubic ease-out decelerating reels with double-spin guard, `Esc` modal dismissal, anonymized synthetic sample roster, and updated Service Worker cache (`classspinner-v1.1.0`).
 - **Contributing:** Bug reports, feature suggestions, and pull requests are welcome via GitHub Issues and Pull Requests at https://github.com/ikuswardayan/ClassSpinner. Please describe steps to reproduce for bugs and test changes across at least two modern browsers before submitting a PR.
-- **Support Contact:** `yuhana@if.its.ac.id`, `kuswardayan@if.its.ac.id`
+- **Support Contact:** `imam@its.ac.id`
